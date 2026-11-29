@@ -12,13 +12,8 @@ export const easy_problems = [
     component: lazy(() => import("../src/pages/problems/AccessibleTabs")),
   },
   {
-    title: "Star Rating",
-    link: "/star-rating",
-    component: lazy(() => import("../src/pages/problems/StarRating")),
-  },
-  {
-    title: "Progress Bar",
-    link: "/progress-bar",
-    component: lazy(() => import("../src/pages/problems/ProgressBar")),
+    title: "Modal Dialog",
+    link: "/modal-dialog",
+    component: lazy(() => import("../src/pages/problems/ModalDialog")),
   },
 ];
