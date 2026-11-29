@@ -41,6 +41,44 @@ export default function AccordionPage() {
     if (openItem === index) setOpenItem(0);
     else setOpenItem(index);
   }
+
+  function handleKeyDown(
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) {
+    const buttons = e.currentTarget
+      .closest("section")
+      ?.parentElement?.querySelectorAll("button");
+
+    if (!buttons) return;
+
+    let nextIndex = index;
+
+    switch (e.key) {
+      case "ArrowRight":
+        nextIndex = (index + 1) % buttons.length;
+        break;
+
+      case "ArrowLeft":
+        nextIndex = (index - 1 + buttons.length) % buttons.length;
+        break;
+
+      case "Home":
+        nextIndex = 0;
+        break;
+
+      case "End":
+        nextIndex = buttons.length - 1;
+        break;
+
+      default:
+        return;
+    }
+
+    e.preventDefault();
+    buttons[nextIndex].focus();
+  }
+
   return (
     <>
       <main>
@@ -53,7 +91,7 @@ export default function AccordionPage() {
 
         <h1 className="mt-4">Multiple open</h1>
         <div className=" flex flex-wrap justify-between items-start gap-4">
-          {menu_items.map((item) => {
+          {menu_items.map((item, index) => {
             const isOpen = openItemsMultiple.has(item.id);
             return (
               <section
@@ -62,6 +100,7 @@ export default function AccordionPage() {
               >
                 <button
                   onClick={() => toggleItemsMultiple(item.id)}
+                  onKeyDown={(e) => handleKeyDown(e, index)}
                   aria-expanded={isOpen}
                   className="w-full flex justify-between items-center p-4 bg-green-400 text-left font-semibold cursor-pointer"
                 >
@@ -84,7 +123,7 @@ export default function AccordionPage() {
 
         <h1 className="mt-4">Single open</h1>
         <div className=" flex flex-wrap justify-between items-start gap-4">
-          {menu_items.map((item) => {
+          {menu_items.map((item, index) => {
             const isOpen = openItem === item.id;
             return (
               <section
@@ -93,6 +132,7 @@ export default function AccordionPage() {
               >
                 <button
                   onClick={() => toggleSingleItem(item.id)}
+                  onKeyDown={(e) => handleKeyDown(e, index)}
                   aria-expanded={isOpen}
                   className="w-full flex justify-between items-center p-4 bg-green-400 text-left font-semibold cursor-pointer"
                 >
